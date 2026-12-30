@@ -3714,6 +3714,7 @@ SOFTWARE.`,Ke='"Noto Serif CJK SC","Noto Serif SC","Noto Sans CJK SC","KaiTi","S
         <button class="admin-tab" data-admin-tab="products" type="button">Sản phẩm</button>
         <button class="admin-tab" data-admin-tab="discounts" type="button">Mã giảm giá</button>
         <button class="admin-tab" data-admin-tab="orders" type="button">Đơn hàng</button>
+        <button class="admin-tab" data-admin-tab="license" type="button">Bản quyền</button>
         <button class="admin-tab" data-admin-tab="export" type="button">Xuất/Nhập</button>
       </div>
       <div class="admin-body">
@@ -3840,6 +3841,18 @@ SOFTWARE.`,Ke='"Noto Serif CJK SC","Noto Serif SC","Noto Sans CJK SC","KaiTi","S
           <div id="adminOrderList" class="admin-list"></div>
         </div>
 
+        <div class="admin-section" data-admin-section="license">
+          <div class="admin-note">Liên kết tới <strong>Server bản quyền</strong> (Cloudflare Worker), nơi cấp/khoá key, giới hạn thiết bị và thời hạn dùng. Thông tin này chỉ lưu trong trình duyệt của bạn, <strong>không</strong> xuất ra file HTML công khai và không gửi cho khách. Đường dẫn quản trị là bí mật, không chia sẻ.</div>
+          <div class="admin-grid">
+            <div class="admin-field full"><label>URL Worker</label><input id="lic_url" placeholder="https://bcm-license.xxx.workers.dev"></div>
+            <div class="admin-field full"><label>Đường dẫn quản trị bí mật (ADMIN_PATH)</label><input id="lic_path" type="password" placeholder="/bcm-admin-..."></div>
+          </div>
+          <div class="admin-actions">
+            <button class="btn btn-primary" id="lic_open" type="button">Mở trang quản trị bản quyền</button>
+            <button class="btn btn-outline" id="lic_save" type="button">Lưu liên kết</button>
+          </div>
+        </div>
+
         <div class="admin-section" data-admin-section="export">
           <div class="admin-note">Đây là cách "đăng lên web thật" cho trang tĩnh: sau khi chỉnh sửa, tải file HTML đã nhúng cấu hình, rồi đăng file đó lên hosting (GitHub Pages / Netlify / Vercel / hosting bất kỳ). Link <strong>#admin</strong> vẫn hoạt động trên bản đã đăng.</div>
           <div class="admin-actions" style="margin-top:0">
@@ -3935,7 +3948,28 @@ SOFTWARE.`,Ke='"Noto Serif CJK SC","Noto Serif SC","Noto Sans CJK SC","KaiTi","S
       document.querySelectorAll('[data-admin-section]').forEach(function(s){ s.classList.toggle('active', s.getAttribute('data-admin-section')===tab); });
       if(tab==='orders') renderOrders();
       if(tab==='export') refreshExport();
+      if(tab==='license') refreshLicenseLink();
     });
+  });
+
+  // Liên kết server bản quyền: lưu riêng, không bao giờ đưa vào bản export công khai
+  var LIC_KEY='bcm_license_link_v1';
+  function loadLicenseLink(){ try{ return JSON.parse(localStorage.getItem(LIC_KEY)||'null') || {url:'',path:''}; }catch(e){ return {url:'',path:''}; } }
+  function refreshLicenseLink(){ var c=loadLicenseLink(); $('lic_url').value=c.url||''; $('lic_path').value=c.path||''; }
+  $('lic_save').addEventListener('click', function(){
+    var url=($('lic_url').value||'').trim().replace(/\/+$/,'');
+    var path=($('lic_path').value||'').trim().replace(/\/+$/,'');
+    if(path && path.charAt(0)!=='/') path='/'+path;
+    localStorage.setItem(LIC_KEY, JSON.stringify({url:url,path:path}));
+    toast('Đã lưu liên kết bản quyền trong trình duyệt này.');
+  });
+  $('lic_open').addEventListener('click', function(){
+    var url=($('lic_url').value||'').trim().replace(/\/+$/,'');
+    var path=($('lic_path').value||'').trim().replace(/\/+$/,'');
+    if(!url || !path){ toast('Nhập URL Worker và đường dẫn quản trị bí mật trước.'); return; }
+    if(path.charAt(0)!=='/') path='/'+path;
+    localStorage.setItem(LIC_KEY, JSON.stringify({url:url,path:path}));
+    window.open(url+path, '_blank', 'noopener');
   });
 
   function getSite(){ var c=loadCfg(); return c.SITE||{}; }
