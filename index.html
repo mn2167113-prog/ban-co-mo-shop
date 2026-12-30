@@ -1032,6 +1032,18 @@ ul, ol, dl, dd { margin: 0; padding: 0; }
   background: #f4ecdf; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700;
   letter-spacing: 0.05em; color: var(--ink);
 }
+.order-code-wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 9px 0 3px; }
+.order-code-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #8f6526; }
+.order-code-wrap .order-code { margin: 0; }
+.transfer-box { gap: 8px; }
+.qr-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 2px 0 4px; }
+.qr-img {
+  display: block; width: 100%; max-width: 252px; height: auto; background: #fff;
+  border: 1px solid #e7d4b1; border-radius: 14px; box-shadow: 0 8px 22px rgba(72, 45, 20, 0.12);
+}
+.qr-caption { font-size: 11px; line-height: 1.4; color: #6b5335; font-weight: 600; text-align: center; }
+.qr-fallback { font-size: 11.5px; line-height: 1.5; color: #a12f26; text-align: center; }
+.qr-fallback a { color: #b33a2b; font-weight: 700; text-decoration: underline; }
 .order-summary {
   width: 100%; display: flex; flex-direction: column; gap: 7px; margin: 11px 0 4px; padding: 13px 14px;
   background: var(--surface); border: 1px solid var(--line); border-radius: 16px; text-align: left; font-size: 12.5px;
@@ -1584,7 +1596,7 @@ ul, ol, dl, dd { margin: 0; padding: 0; }
           <span class="step-no" aria-hidden="true">02</span>
           <span class="step-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v14H5z"/><path d="M8 9h8M8 12.5h5"/><path d="m14.5 15.5 1.6 1.6 3-3"/></svg></span>
           <h3>Chuyển khoản &amp; xác nhận qua Zalo</h3>
-          <p>Đặt hàng trên web để nhận mã đơn, chuyển khoản tới NAM Á BANK (STK 0868 908 309) với nội dung là mã đơn, rồi nhắn Zalo 0339 785 919 để cửa hàng xác nhận.</p>
+          <p>Đặt hàng trên web để nhận mã QR và mã chuyển khoản riêng, chuyển khoản tới NAM Á BANK (STK 0868 908 309) đúng số tiền và nội dung, rồi nhắn Zalo 0339 785 919 để cửa hàng xác nhận.</p>
         </li>
         <li class="step-card">
           <span class="step-no" aria-hidden="true">03</span>
@@ -1596,7 +1608,7 @@ ul, ol, dl, dd { margin: 0; padding: 0; }
       <div class="pay-callout" id="payment">
         <div class="pay-callout-head">
           <span class="pay-badge">Thanh toán</span>
-          <p><strong>Chuyển khoản: NAM Á BANK — STK 0868 908 309.</strong> Nội dung chuyển khoản ghi mã đơn (dạng <strong>BCM-…</strong>). Trang web là trang tĩnh nên đơn không tự gửi đi: sau khi chuyển khoản, hãy nhắn Zalo <a class="inline-link" href="https://zalo.me/0339785919" target="_blank" rel="noopener noreferrer">0339 785 919</a> hoặc gọi <a class="inline-link" href="tel:0339785919">0339 785 919</a> kèm mã đơn để cửa hàng xác nhận và bàn giao.</p>
+          <p><strong>Chuyển khoản: NAM Á BANK — STK 0868 908 309.</strong> Sau khi xác nhận đơn, web tự tạo <strong>mã QR VietQR + mã chuyển khoản riêng</strong> theo số điện thoại của bạn (dạng <strong>BCM……</strong>). Trang web là trang tĩnh nên đơn không tự gửi đi: sau khi chuyển khoản, hãy nhắn Zalo <a class="inline-link" href="https://zalo.me/0339785919" target="_blank" rel="noopener noreferrer">0339 785 919</a> hoặc gọi <a class="inline-link" href="tel:0339785919">0339 785 919</a> kèm mã chuyển khoản để cửa hàng xác nhận và bàn giao.</p>
         </div>
         <div class="pay-actions">
           <button type="button" class="btn btn-soft btn-sm" data-copy-text="0868908309" data-copy-label="số tài khoản">Sao chép STK</button>
@@ -1672,7 +1684,7 @@ ul, ol, dl, dd { margin: 0; padding: 0; }
         </details>
         <details class="faq-item">
           <summary>Tôi thanh toán và xác nhận đơn hàng thế nào?<span class="faq-plus" aria-hidden="true"></span></summary>
-          <div class="faq-body"><p>Bấm đặt hàng trên web để nhận <strong>mã đơn</strong> và số tiền cần trả, sau đó chuyển khoản tới <strong>NAM Á BANK — số tài khoản 0868 908 309</strong> với nội dung là mã đơn. Tiếp theo, nhắn Zalo <strong>0339 785 919</strong> (hoặc gọi cùng số) kèm mã đơn để cửa hàng kiểm tra giao dịch, xác nhận và bàn giao. Lưu ý: đây là trang tĩnh, đơn hàng không tự động gửi đi và chưa có cổng thanh toán tự động.</p></div>
+          <div class="faq-body"><p>Bấm đặt hàng trên web để nhận <strong>mã đơn</strong>, <strong>mã chuyển khoản riêng</strong> và <strong>mã QR VietQR</strong> kèm số tiền cần trả. Quét QR hoặc chuyển khoản tới <strong>NAM Á BANK — số tài khoản 0868 908 309</strong> đúng số tiền và nội dung là mã chuyển khoản riêng. Tiếp theo, nhắn Zalo <strong>0339 785 919</strong> (hoặc gọi cùng số) kèm mã chuyển khoản để cửa hàng kiểm tra giao dịch, xác nhận và bàn giao. Lưu ý: đây là trang tĩnh, đơn hàng không tự động gửi đi và chưa có cổng thanh toán tự động.</p></div>
         </details>
         <details class="faq-item">
           <summary>Tôi dùng điện thoại Android có chạy được không?<span class="faq-plus" aria-hidden="true"></span></summary>
@@ -1718,7 +1730,7 @@ ul, ol, dl, dd { margin: 0; padding: 0; }
     <div class="footer-col footer-status">
       <h4>Trạng thái cửa hàng</h4>
       <p class="status-line"><span class="status-dot" aria-hidden="true"></span>Đang nhận đơn · Xác nhận qua Zalo</p>
-      <p>Hotline / Zalo: <a class="footer-inline" href="https://zalo.me/0339785919" target="_blank" rel="noopener noreferrer">0339 785 919</a><br>Chuyển khoản: NAM Á BANK<br>STK: <strong>0868 908 309</strong> · Nội dung: mã đơn</p>
+      <p>Hotline / Zalo: <a class="footer-inline" href="https://zalo.me/0339785919" target="_blank" rel="noopener noreferrer">0339 785 919</a><br>Chuyển khoản: NAM Á BANK<br>STK: <strong>0868 908 309</strong> · Nội dung: mã chuyển khoản riêng (kèm QR)</p>
     </div>
   </div>
   <div class="container footer-bottom">
@@ -1775,11 +1787,13 @@ ul, ol, dl, dd { margin: 0; padding: 0; }
     },
     bank: {
       name: 'NAM Á BANK',
+      bin: '970428',
       account: '0868908309',
-      accountDisplay: '0868 908 309'
+      accountDisplay: '0868 908 309',
+      accountName: 'MINH'
     },
-    // Trang tĩnh: đơn không tự gửi đi; khách chuyển khoản theo mã đơn rồi nhắn Zalo để xác nhận.
-    paymentNote: 'Chuyển khoản tới NAM Á BANK, số tài khoản 0868 908 309, nội dung ghi mã đơn. Sau đó nhắn Zalo 0339 785 919 kèm mã đơn để cửa hàng xác nhận và bàn giao.',
+    // Trang tĩnh: đơn không tự gửi đi; khách quét QR / chuyển khoản theo mã chuyển khoản riêng rồi nhắn Zalo để xác nhận.
+    paymentNote: 'Chuyển khoản tới NAM Á BANK, số tài khoản 0868 908 309, nội dung ghi mã chuyển khoản riêng (kèm QR hiện sau khi đặt hàng). Sau đó nhắn Zalo 0339 785 919 kèm mã chuyển khoản để cửa hàng xác nhận và bàn giao.',
     currency: 'VND'
   };
 
@@ -2561,8 +2575,11 @@ ul, ol, dl, dd { margin: 0; padding: 0; }
   const CONTACT = STORE_CONFIG.contact || {};
   const BANK = STORE_CONFIG.bank || {};
   const BANK_NAME = BANK.name || 'NAM Á BANK';
+  const BANK_BIN = String(BANK.bin || '970428').replace(/\D/g, '') || '970428';
   const BANK_ACCOUNT = BANK.account || '0868908309';
   const BANK_ACCOUNT_DISPLAY = BANK.accountDisplay || BANK_ACCOUNT;
+  const BANK_ACCOUNT_NAME = BANK.accountName || BANK.holder || '';
+  const STORE_ORDERS_KEY = 'bcm_orders_v1';
   const PHONE = CONTACT.phone || '';
   const PHONE_DISPLAY = CONTACT.phoneDisplay || PHONE;
   const ZALO_URL = CONTACT.zalo || ('https://zalo.me/' + PHONE);
@@ -3024,11 +3041,75 @@ ul, ol, dl, dd { margin: 0; padding: 0; }
         ${discountRow}
         <div class="sum-row total"><span>Tổng thanh toán (${t.count} mục)</span><strong>${formatVnd(t.total)}</strong></div>
       </div>
-      <div class="demo-note"><span><strong>Thanh toán:</strong> chuyển khoản ${esc(BANK_NAME)} · STK ${esc(BANK_ACCOUNT_DISPLAY)}, nội dung ghi mã đơn. Sau đó nhắn Zalo ${esc(PHONE_DISPLAY)} để xác nhận.</span></div>
+      <div class="demo-note"><span><strong>Thanh toán:</strong> chuyển khoản ${esc(BANK_NAME)} · STK ${esc(BANK_ACCOUNT_DISPLAY)}. Sau khi xác nhận đơn, web tạo <strong>mã QR + mã chuyển khoản riêng</strong> theo số điện thoại của bạn; sau đó nhắn Zalo ${esc(PHONE_DISPLAY)} để xác nhận.</span></div>
       <div class="drawer-actions">
         <button class="btn btn-primary btn-block btn-lg" type="button" data-checkout>Tiến hành đặt hàng</button>
         <button class="btn btn-outline btn-block" type="button" data-continue>Tiếp tục xem phần mềm</button>
       </div>`;
+  }
+
+  /* ---------- Mã chuyển khoản riêng theo số điện thoại + VietQR ---------- */
+  function phoneDigits(contact) {
+    let d = String(contact == null ? '' : contact).replace(/\D/g, '');
+    if (d.indexOf('84') === 0 && d.length >= 10) d = '0' + d.slice(2);
+    return d;
+  }
+
+  function randomTransferSuffix(len) {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let out = '';
+    try {
+      if (typeof crypto !== 'undefined' && crypto.getRandomValues) {
+        const arr = new Uint8Array(len);
+        crypto.getRandomValues(arr);
+        for (let i = 0; i < len; i++) out += chars[arr[i] % chars.length];
+        if (out.length === len) return out;
+      }
+    } catch (e) { /* dùng Math.random bên dưới */ }
+    out = '';
+    for (let i = 0; i < len; i++) out += chars[Math.floor(Math.random() * chars.length)];
+    return out;
+  }
+
+  function usedTransferCodes() {
+    const used = {};
+    try {
+      const list = JSON.parse(localStorage.getItem(STORE_ORDERS_KEY) || '[]') || [];
+      list.forEach(o => {
+        if (o && o.transferCode) used[String(o.transferCode).toUpperCase()] = true;
+        if (o && o.code) used[String(o.code).toUpperCase()] = true;
+      });
+    } catch (e) { /* bỏ qua khi trình duyệt chặn localStorage */ }
+    return used;
+  }
+
+  // Mã chuyển khoản riêng: BCM + 6 số cuối điện thoại + 4 ký tự ngẫu nhiên (bỏ I, O, 0, 1 dễ nhầm).
+  // Cùng một số điện thoại đặt nhiều đơn vẫn ra mã khác nhau; luôn kiểm tra không trùng đơn đã lưu.
+  function makeTransferCode(contact) {
+    const digits = phoneDigits(contact);
+    const tail = digits.length >= 6 ? digits.slice(-6) : (digits + '000000').slice(0, 6);
+    const used = usedTransferCodes();
+    if (state.order && state.order.transferCode) used[String(state.order.transferCode).toUpperCase()] = true;
+    for (let i = 0; i < 30; i++) {
+      const code = 'BCM' + tail + randomTransferSuffix(4);
+      if (!used[code]) return code;
+    }
+    return 'BCM' + tail + Date.now().toString(36).toUpperCase().slice(-4);
+  }
+
+  function buildVietQrUrl(order) {
+    if (!order) return '';
+    const amount = Math.round(Number(order.total != null ? order.total : order.subtotal) || 0);
+    const info = String(order.transferCode || order.code || '').replace(/[^A-Za-z0-9]/g, '');
+    const params = [];
+    if (amount > 0) params.push('amount=' + amount);
+    if (info) params.push('addInfo=' + encodeURIComponent(info));
+    if (BANK_ACCOUNT_NAME) params.push('accountName=' + encodeURIComponent(BANK_ACCOUNT_NAME));
+    return 'https://img.vietqr.io/image/' + encodeURIComponent(BANK_BIN + '-' + BANK_ACCOUNT) + '-compact2.svg' + (params.length ? '?' + params.join('&') : '');
+  }
+
+  function transferMemo(order) {
+    return order && order.transferCode ? order.transferCode : (order && order.code ? order.code : '');
   }
 
   function checkoutViewHtml() {
@@ -3050,11 +3131,11 @@ ul, ol, dl, dd { margin: 0; padding: 0; }
         <div class="pay-row"><span>Ngân hàng</span><strong>${esc(BANK_NAME)}</strong></div>
         <div class="pay-row"><span>Số tài khoản</span><strong>${esc(BANK_ACCOUNT_DISPLAY)}</strong></div>
         <div class="pay-row"><span>Số tiền</span><strong>${formatVnd(t.total)}</strong></div>
-        <div class="pay-row memo"><span>Nội dung</span><strong>Mã đơn (hiện sau khi xác nhận)</strong></div>
+        <div class="pay-row memo"><span>Nội dung</span><strong>Mã chuyển khoản riêng + QR (hiện sau khi xác nhận)</strong></div>
         <div class="pay-box-actions">
           <button type="button" class="btn btn-soft btn-sm" data-copy-text="${esc(BANK_ACCOUNT)}" data-copy-label="số tài khoản">Sao chép STK</button>
         </div>
-        <p class="pay-box-note">Trang tĩnh không tự gửi đơn: sau khi xác nhận, bạn chuyển khoản theo đúng số tiền và mã đơn, rồi nhắn Zalo ${esc(PHONE_DISPLAY)} kèm mã đơn để cửa hàng bàn giao.</p>
+        <p class="pay-box-note">Sau khi xác nhận, web tự tạo <strong>mã chuyển khoản riêng theo số điện thoại</strong> kèm <strong>mã QR VietQR</strong> đúng số tiền. Bạn quét QR hoặc chuyển khoản đúng nội dung, rồi nhắn Zalo ${esc(PHONE_DISPLAY)} kèm mã chuyển khoản để cửa hàng bàn giao.</p>
       </div>
       <form id="checkoutForm" class="checkout-form" novalidate>
         <div class="form-row">
@@ -3076,12 +3157,12 @@ ul, ol, dl, dd { margin: 0; padding: 0; }
         <div class="form-field">
           <span class="form-label">Hình thức thanh toán</span>
           <div class="pay-options" role="radiogroup" aria-label="Hình thức thanh toán">
-            <label class="pay-option"><input type="radio" name="payment" value="${esc(DEFAULT_PAYMENT)}" checked><span>Chuyển khoản ${esc(BANK_NAME)}<small>STK ${esc(BANK_ACCOUNT_DISPLAY)} · nội dung là mã đơn sau khi xác nhận.</small></span></label>
+            <label class="pay-option"><input type="radio" name="payment" value="${esc(DEFAULT_PAYMENT)}" checked><span>Chuyển khoản ${esc(BANK_NAME)}<small>STK ${esc(BANK_ACCOUNT_DISPLAY)} · nhận QR + mã chuyển khoản riêng sau khi xác nhận.</small></span></label>
             <label class="pay-option"><input type="radio" name="payment" value="Thỏa thuận qua Zalo"><span>Thỏa thuận qua Zalo / điện thoại<small>Nhắn Zalo ${esc(PHONE_DISPLAY)} để cửa hàng hướng dẫn thanh toán.</small></span></label>
           </div>
         </div>
-        <div class="demo-note"><span><strong>Lưu ý:</strong> bấm xác nhận để nhận mã đơn và hướng dẫn chuyển khoản. Thông tin bạn nhập chỉ xử lý trên trình duyệt này, không tự gửi đi đâu.</span></div>
-        <button class="btn btn-primary btn-block btn-lg" type="submit">Xác nhận &amp; tạo mã đơn</button>
+        <div class="demo-note"><span><strong>Lưu ý:</strong> bấm xác nhận để nhận mã đơn, mã QR và mã chuyển khoản riêng theo số điện thoại của bạn. Thông tin bạn nhập chỉ xử lý trên trình duyệt này, không tự gửi đi đâu.</span></div>
+        <button class="btn btn-primary btn-block btn-lg" type="submit">Xác nhận &amp; tạo mã QR chuyển khoản</button>
       </form>`;
   }
 
@@ -3090,29 +3171,40 @@ ul, ol, dl, dd { margin: 0; padding: 0; }
     if (!o) return cartViewHtml();
     const rows = o.items.map(it => `<div class="order-summary-row"><span>${esc(it.name)} × ${it.qty}</span><strong>${formatVnd(it.price * it.qty)}</strong></div>`).join('');
     const viaZalo = String(o.payment || '').indexOf('Zalo') !== -1;
+    const total = o.total != null ? o.total : o.subtotal;
+    const memo = transferMemo(o);
+    const qrUrl = buildVietQrUrl(o);
     return `<div class="success-view">
       <span class="success-icon" aria-hidden="true">✓</span>
-      <h3>Đã tạo mã đơn hàng!</h3>
-      <p>Cảm ơn ${esc(o.name)}. Mã đơn của bạn đã được tạo trên trình duyệt này. Hãy chuyển khoản đúng số tiền kèm mã đơn, rồi nhắn Zalo để cửa hàng xác nhận và bàn giao.</p>
-      <span class="order-code" id="orderCode">${esc(o.code)}</span>
+      <h3>Đặt hàng thành công!</h3>
+      <p>Cảm ơn ${esc(o.name)}. Mã QR và <strong>mã chuyển khoản riêng</strong> của bạn đã sẵn sàng. Quét QR hoặc chuyển khoản đúng số tiền, đúng nội dung rồi nhắn Zalo để cửa hàng xác nhận và bàn giao.</p>
+      <div class="order-code-wrap"><span class="order-code-kicker">Mã đơn</span><span class="order-code" id="orderCode">${esc(o.code)}</span></div>
+      <div class="pay-box transfer-box" id="transferBox">
+        <span class="pay-box-title">${viaZalo ? 'Thông tin chuyển khoản (nếu cần)' : 'Quét mã QR VietQR để chuyển khoản'}</span>
+        ${qrUrl ? `<div class="qr-wrap">
+          <img class="qr-img" id="vietQrImg" src="${esc(qrUrl)}" alt="Mã QR chuyển khoản ${esc(memo)} — ${esc(BANK_NAME)} — STK ${esc(BANK_ACCOUNT_DISPLAY)}" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';var f=document.getElementById('qrFallback');if(f)f.hidden=false;">
+          <div class="qr-caption">Quét bằng app ngân hàng · ${esc(BANK_NAME)} · ${esc(BANK_ACCOUNT_DISPLAY)}</div>
+          <div class="qr-fallback" id="qrFallback" hidden>Không tải được ảnh QR. Bạn vẫn có thể <a href="${esc(qrUrl)}" target="_blank" rel="noopener noreferrer">mở ảnh QR</a> hoặc chuyển khoản thủ công theo thông tin bên dưới.</div>
+        </div>` : ''}
+        <div class="pay-row"><span>Ngân hàng</span><strong>${esc(BANK_NAME)}</strong></div>
+        <div class="pay-row"><span>Số tài khoản</span><strong>${esc(BANK_ACCOUNT_DISPLAY)}</strong></div>
+        ${BANK_ACCOUNT_NAME ? `<div class="pay-row"><span>Chủ tài khoản</span><strong>${esc(BANK_ACCOUNT_NAME)}</strong></div>` : ''}
+        <div class="pay-row"><span>Số tiền</span><strong>${formatVnd(total)}</strong></div>
+        <div class="pay-row memo"><span>Nội dung chuyển khoản</span><strong id="transferMemo">${esc(memo)}</strong></div>
+        <div class="pay-box-actions">
+          <button type="button" class="btn btn-soft btn-sm" data-copy-text="${esc(memo)}" data-copy-label="mã chuyển khoản">Sao chép mã chuyển khoản</button>
+          <button type="button" class="btn btn-soft btn-sm" data-copy-text="${esc(BANK_ACCOUNT)}" data-copy-label="số tài khoản">Sao chép STK</button>
+          <button type="button" class="btn btn-soft btn-sm" data-copy-text="${esc(String(Math.round(Number(total) || 0)))}" data-copy-label="số tiền">Sao chép số tiền</button>
+          ${qrUrl ? `<a class="btn btn-soft btn-sm" href="${esc(qrUrl)}" target="_blank" rel="noopener noreferrer">Mở ảnh QR</a>` : ''}
+          <button type="button" class="btn btn-soft btn-sm" data-copy-order>Sao chép tóm tắt đơn</button>
+        </div>
+        <p class="pay-box-note">Mã <strong>${esc(memo)}</strong> được tạo riêng theo số điện thoại của bạn và không trùng với đơn khác. Khi chuyển khoản thủ công, ghi đúng mã này vào nội dung để cửa hàng đối chiếu nhanh.</p>
+      </div>
       <div class="order-summary">
         ${rows}
         ${o.savings > 0 ? `<div class="order-summary-row" style="color:#27604d"><span>Tiết kiệm combo</span><strong style="color:#27604d">−${formatVnd(o.savings)}</strong></div>` : ''}
         ${(o.discountAmount||0) > 0 ? `<div class="order-summary-row" style="color:#27604d"><span>Giảm giá (${esc(o.discountCode||'')})</span><strong style="color:#27604d">−${formatVnd(o.discountAmount)}</strong></div>` : ''}
-        <div class="order-summary-row total"><span>Tổng thanh toán</span><strong>${formatVnd(o.total != null ? o.total : o.subtotal)}</strong></div>
-      </div>
-      <div class="pay-box">
-        <span class="pay-box-title">${viaZalo ? 'Thông tin chuyển khoản (nếu cần)' : 'Chuyển khoản để xác nhận đơn'}</span>
-        <div class="pay-row"><span>Ngân hàng</span><strong>${esc(BANK_NAME)}</strong></div>
-        <div class="pay-row"><span>Số tài khoản</span><strong>${esc(BANK_ACCOUNT_DISPLAY)}</strong></div>
-        <div class="pay-row"><span>Số tiền</span><strong>${formatVnd(o.total != null ? o.total : o.subtotal)}</strong></div>
-        <div class="pay-row memo"><span>Nội dung chuyển khoản</span><strong>${esc(o.code)}</strong></div>
-        <div class="pay-box-actions">
-          <button type="button" class="btn btn-soft btn-sm" data-copy-text="${esc(o.code)}" data-copy-label="nội dung chuyển khoản">Sao chép nội dung</button>
-          <button type="button" class="btn btn-soft btn-sm" data-copy-text="${esc(BANK_ACCOUNT)}" data-copy-label="số tài khoản">Sao chép STK</button>
-          <button type="button" class="btn btn-soft btn-sm" data-copy-order>Sao chép tóm tắt đơn</button>
-        </div>
-        <p class="pay-box-note">Ghi đúng mã đơn trong nội dung chuyển khoản để cửa hàng đối chiếu nhanh.</p>
+        <div class="order-summary-row total"><span>Tổng thanh toán</span><strong>${formatVnd(total)}</strong></div>
       </div>
       <div class="order-customer">
         <strong>Người nhận:</strong> ${esc(o.name)}<br>
@@ -3120,8 +3212,8 @@ ul, ol, dl, dd { margin: 0; padding: 0; }
         <strong>Hình thức đã chọn:</strong> ${esc(o.payment)}${o.note ? `<br><strong>Ghi chú:</strong> ${esc(o.note)}` : ''}
       </div>
       <div class="demo-note"><span><strong>Quan trọng:</strong> trang web không tự gửi đơn đi. ${viaZalo
-        ? `Hãy nhắn Zalo ${esc(PHONE_DISPLAY)} kèm mã đơn để cửa hàng hướng dẫn thanh toán và bàn giao.`
-        : `Sau khi chuyển khoản, hãy nhắn Zalo ${esc(PHONE_DISPLAY)} kèm mã đơn (hoặc ảnh chuyển khoản) để cửa hàng xác nhận và bàn giao.`}</span></div>
+        ? `Hãy nhắn Zalo ${esc(PHONE_DISPLAY)} kèm mã đơn ${esc(o.code)} / mã chuyển khoản ${esc(memo)} để cửa hàng hướng dẫn thanh toán và bàn giao.`
+        : `Sau khi chuyển khoản, hãy nhắn Zalo ${esc(PHONE_DISPLAY)} kèm mã chuyển khoản ${esc(memo)} (hoặc ảnh chuyển khoản) để cửa hàng xác nhận và bàn giao.`}</span></div>
       <div class="pay-box" id="downloadUnlockBox">
         <span class="pay-box-title">Nhận link tải (sau khi admin duyệt)</span>
         <p class="pay-box-note" style="margin-bottom:8px">Sau khi admin xác nhận thanh toán, admin sẽ gửi bạn <strong>mã mở khóa</strong>. Nhập mã để hiện link tải sản phẩm.</p>
@@ -3144,7 +3236,7 @@ ul, ol, dl, dd { margin: 0; padding: 0; }
       els.cartKicker.textContent = state.step === 'checkout' ? 'Đặt hàng' : state.step === 'success' ? 'Bàn Cờ Mở' : STORE_CONFIG.name;
     }
     if (els.cartTitle) {
-      els.cartTitle.textContent = state.step === 'checkout' ? 'Thông tin đặt hàng' : state.step === 'success' ? 'Mã đơn của bạn' : 'Giỏ hàng';
+      els.cartTitle.textContent = state.step === 'checkout' ? 'Thông tin đặt hàng' : state.step === 'success' ? 'Chuyển khoản đơn hàng' : 'Giỏ hàng';
     }
     if (state.step === 'checkout') els.cartBody.innerHTML = checkoutViewHtml();
     else if (state.step === 'success') els.cartBody.innerHTML = successViewHtml();
@@ -3199,12 +3291,15 @@ ul, ol, dl, dd { margin: 0; padding: 0; }
     const pad = n => String(n).padStart(2, '0');
     const random = Math.random().toString(36).slice(2, 6).toUpperCase().padEnd(4, '0');
     const code = `BCM-${String(now.getFullYear()).slice(-2)}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${random}`;
+    // Mỗi khách một mã chuyển khoản riêng dựa trên số điện thoại, không trùng với đơn đã lưu.
+    const transferCode = makeTransferCode(contact);
     const items = state.cart.map(entry => {
       const item = itemById(entry.id);
       return { id: item.id, name: item.name, qty: entry.qty, price: item.price };
     });
     state.order = {
-      code, items, subtotal: totals.subtotal, savings: totals.savings, count: totals.count,
+      code, transferCode, phone: phoneDigits(contact), items,
+      subtotal: totals.subtotal, savings: totals.savings, count: totals.count,
       discountAmount: totals.discountAmount || 0, discountCode: totals.discountCode || '',
       total: totals.total,
       name, contact, note, payment, createdAt: now.toISOString()
@@ -3218,18 +3313,23 @@ ul, ol, dl, dd { margin: 0; padding: 0; }
   }
 
   function orderSummaryText(order) {
+    const total = order.total != null ? order.total : order.subtotal;
+    const memo = transferMemo(order);
+    const qrUrl = buildVietQrUrl(order);
     const lines = [
       `Bàn Cờ Mở — Đơn hàng ${order.code}`,
       ...order.items.map(it => `- ${it.name} × ${it.qty}: ${formatVnd(it.price * it.qty)}`),
-      `Tổng thanh toán: ${formatVnd(order.subtotal)}`,
-      `Chuyển khoản: ${BANK_NAME} — STK ${BANK_ACCOUNT_DISPLAY}`,
-      `Nội dung chuyển khoản: ${order.code}`,
+      `Tổng thanh toán: ${formatVnd(total)}`,
+      `Chuyển khoản: ${BANK_NAME} — STK ${BANK_ACCOUNT_DISPLAY}${BANK_ACCOUNT_NAME ? ' — Chủ TK: ' + BANK_ACCOUNT_NAME : ''}`,
+      `Mã chuyển khoản: ${memo}`,
+      `Nội dung chuyển khoản: ${memo}`,
+      ...(qrUrl ? [`QR VietQR: ${qrUrl}`] : []),
       `Người nhận: ${order.name}`,
       `Liên hệ: ${order.contact}`,
       `Hình thức đã chọn: ${order.payment}`
     ];
     if (order.note) lines.push(`Ghi chú: ${order.note}`);
-    lines.push(`Sau khi chuyển khoản, nhắn Zalo ${PHONE_DISPLAY} kèm mã đơn để xác nhận.`);
+    lines.push(`Sau khi chuyển khoản, nhắn Zalo ${PHONE_DISPLAY} kèm mã chuyển khoản ${memo} để xác nhận.`);
     return lines.join('\n');
   }
 
@@ -3552,7 +3652,7 @@ ul, ol, dl, dd { margin: 0; padding: 0; }
     init, addToCart, changeQty, removeFromCart, openCart, closeCart, openProduct, closeModal,
     submitCheckout, setCartStep, cartTotals, visibleProducts, clearAllFilters, orderSummaryText,
     renderChips, renderCatalog, renderCombos, renderLicenseLegend, renderCartBody, updateCartUI, showToast,
-    state, els, openProductById: openProduct
+    state, els, openProductById: openProduct, makeTransferCode, buildVietQrUrl, transferMemo
   };
 
   if (document.readyState === 'loading') {
@@ -3627,8 +3727,10 @@ SOFTWARE.`,Ke='"Noto Serif CJK SC","Noto Serif SC","Noto Sans CJK SC","KaiTi","S
             <div class="admin-field"><label>Link Zalo</label><input id="a_zalo"></div>
             <div class="admin-field"><label>Email liên hệ</label><input id="a_email"></div>
             <div class="admin-field"><label>Tên ngân hàng</label><input id="a_bankName"></div>
+            <div class="admin-field"><label>Mã BIN ngân hàng (VietQR)</label><input id="a_bankBin" placeholder="VD: 970428 (NamABank)"></div>
             <div class="admin-field"><label>Số tài khoản</label><input id="a_bankAcc"></div>
             <div class="admin-field"><label>Số tài khoản hiển thị</label><input id="a_bankAccDisplay"></div>
+            <div class="admin-field"><label>Chủ tài khoản (in trên QR)</label><input id="a_bankAccName" placeholder="VD: MINH"></div>
             <div class="admin-field"><label>Mật khẩu admin mới</label><input id="a_newPass" type="text" placeholder="Để trống nếu không đổi"></div>
             <div class="admin-field full"><label>Ghi chú thanh toán</label><textarea id="a_paymentNote"></textarea></div>
             <div class="admin-field full"><label>Thông báo đầu trang (announcement)</label><input id="a_announce"></div>
@@ -3725,9 +3827,9 @@ SOFTWARE.`,Ke='"Noto Serif CJK SC","Noto Serif SC","Noto Sans CJK SC","KaiTi","S
         </div>
 
         <div class="admin-section" data-admin-section="orders">
-          <div class="admin-note">Đơn hàng được lưu trên trình duyệt của khách khi họ bấm "Xác nhận & tạo mã đơn" (đây là trang tĩnh). Bạn xem được các đơn đã tạo trên <strong>máy này</strong>. Để nhận đơn thực tế, khách cần nhắn Zalo kèm mã đơn. Khi đã nhận tiền, bấm <strong>Duyệt & lấy mã</strong> rồi gửi <strong>mã mở khóa</strong> cho khách để họ nhận link tải.</div>
+          <div class="admin-note">Đơn hàng được lưu trên trình duyệt của khách khi họ bấm "Xác nhận & tạo mã QR chuyển khoản" (đây là trang tĩnh). Mỗi đơn có <strong>mã chuyển khoản riêng theo số điện thoại</strong> (dạng BCM + 6 số cuối SĐT + 4 ký tự) kèm QR VietQR; khi khách nhắn Zalo, đối chiếu nội dung chuyển khoản trong app ngân hàng với mã này. Bạn xem được các đơn đã tạo trên <strong>máy này</strong>; khách ở máy khác thì dùng mã đơn khách gửi để tra cứu. Khi đã nhận tiền, bấm <strong>Duyệt & lấy mã</strong> rồi gửi <strong>mã mở khóa</strong> cho khách để họ nhận link tải.</div>
           <div class="admin-grid" style="margin-bottom:10px">
-            <div class="admin-field"><label>Nhập mã đơn để lấy mã mở khóa (khách ở máy khác)</label><input id="o_codeLookup" placeholder="VD: BCM-..."></div>
+            <div class="admin-field"><label>Nhập mã đơn hoặc mã chuyển khoản để tra cứu / lấy mã mở khóa</label><input id="o_codeLookup" placeholder="VD: BCM-261230-AB12 hoặc BCM785919K7Q4"></div>
             <div class="admin-field" style="display:flex;align-items:end"><button class="btn btn-soft btn-sm" id="o_makeUnlock" type="button">Tạo mã mở khóa</button></div>
           </div>
           <div id="o_unlockOut" style="font-size:13px;color:#27604d;margin-bottom:10px"></div>
@@ -3843,7 +3945,7 @@ SOFTWARE.`,Ke='"Noto Serif CJK SC","Noto Serif SC","Noto Sans CJK SC","KaiTi","S
     $('a_name').value=sc.name||''; $('a_tagline').value=sc.tagline||'';
     $('a_phone').value=contact.phone||''; $('a_phoneDisplay').value=contact.phoneDisplay||'';
     $('a_zalo').value=contact.zalo||''; $('a_email').value=contact.email||'';
-    $('a_bankName').value=bank.name||''; $('a_bankAcc').value=bank.account||''; $('a_bankAccDisplay').value=bank.accountDisplay||'';
+    $('a_bankName').value=bank.name||''; $('a_bankBin').value=bank.bin||''; $('a_bankAcc').value=bank.account||''; $('a_bankAccDisplay').value=bank.accountDisplay||''; $('a_bankAccName').value=bank.accountName||'';
     $('a_paymentNote').value=sc.paymentNote||'';
     $('a_announce').value=(getSite().announcement)||'';
     $('a_newPass').value='';
@@ -3895,7 +3997,7 @@ SOFTWARE.`,Ke='"Noto Serif CJK SC","Noto Serif SC","Noto Sans CJK SC","KaiTi","S
       paymentNote:$('a_paymentNote').value.trim()
     });
     c.contact = { phone:$('a_phone').value.trim(), phoneDisplay:$('a_phoneDisplay').value.trim(), zalo:$('a_zalo').value.trim(), email:$('a_email').value.trim(), facebook: (getData().STORE_CONFIG&&getData().STORE_CONFIG.contact&&getData().STORE_CONFIG.contact.facebook)||'' };
-    c.bank = { name:$('a_bankName').value.trim(), account:$('a_bankAcc').value.trim(), accountDisplay:$('a_bankAccDisplay').value.trim() };
+    c.bank = { name:$('a_bankName').value.trim(), bin:$('a_bankBin').value.trim(), account:$('a_bankAcc').value.trim(), accountDisplay:$('a_bankAccDisplay').value.trim(), accountName:$('a_bankAccName').value.trim() };
     c.SITE = Object.assign({}, c.SITE||{}, { announcement:$('a_announce').value.trim() });
     var np=$('a_newPass').value;
     if(np){ c.ADMIN_PASS=np; setPass(np); }
@@ -4176,6 +4278,17 @@ SOFTWARE.`,Ke='"Noto Serif CJK SC","Noto Serif SC","Noto Sans CJK SC","KaiTi","S
   }
   window.__BCM_UNLOCK_CODE__ = bcmUnlockCodeAdmin;
 
+  function adminQrUrl(order){
+    var d=getData(); var bank=(d.STORE_CONFIG&&d.STORE_CONFIG.bank)||{};
+    var bin=String(bank.bin||'970428').replace(/\D/g,''); var acc=String(bank.account||'');
+    var amount=Math.round(Number(order.total!=null?order.total:order.subtotal)||0);
+    var memo=String(order.transferCode||order.code||'').replace(/[^A-Za-z0-9]/g,'');
+    if(!bin||!acc||!memo) return '';
+    var p=[]; if(amount>0) p.push('amount='+amount); p.push('addInfo='+encodeURIComponent(memo));
+    if(bank.accountName) p.push('accountName='+encodeURIComponent(bank.accountName));
+    return 'https://img.vietqr.io/image/'+bin+'-'+acc+'-compact2.svg?'+p.join('&');
+  }
+
   function renderOrders(){
     var list=[]; try{ list=JSON.parse(localStorage.getItem(ORDERS_KEY)||'[]')||[]; }catch(e){}
     var box=$('adminOrderList');
@@ -4185,7 +4298,15 @@ SOFTWARE.`,Ke='"Noto Serif CJK SC","Noto Serif SC","Noto Sans CJK SC","KaiTi","S
       var total = o.total!=null?o.total:o.subtotal;
       var approved = !!o.approved;
       var unlock = bcmUnlockCodeAdmin(o.code||'');
-      return '<div class="admin-item"><div class="admin-item-head"><div><h4>'+esc(o.code||'Đơn hàng')+' <span class="admin-pill on">'+esc(formatVndSafe(total))+'</span> '+(approved?'<span class="admin-pill on">Đã duyệt</span>':'<span class="admin-pill off">Chờ duyệt</span>')+'</h4><p>'+esc(o.name||'')+' · '+esc(o.contact||'')+' · '+esc((o.createdAt||'').toString().slice(0,19).replace('T',' '))+'</p></div><div class="admin-item-actions"><button class="admin-mini" data-approve-order="'+esc(o.code||'')+'" type="button">'+(approved?'Bỏ duyệt':'Duyệt & lấy mã')+'</button><button class="admin-mini" data-copy-unlock="'+esc(o.code||'')+'" type="button">Copy mã mở khóa</button></div></div><div style="font-size:12px;color:#6b5848;line-height:1.7">'+items+(o.discountCode?'<br><strong>Mã giảm:</strong> '+esc(o.discountCode)+' (-'+esc(formatVndSafe(o.discountAmount||0))+')':'')+(o.note?'<br><strong>Ghi chú:</strong> '+esc(o.note):'')+'<br><strong>Thanh toán:</strong> '+esc(o.payment||'')+'<br><strong>Mã mở khóa (gửi khách):</strong> <code style="background:#fff3df;padding:2px 6px;border-radius:6px">'+esc(unlock)+'</code></div></div>';
+      var memo = o.transferCode||'';
+      var qr = memo ? adminQrUrl(o) : '';
+      var memoHtml = memo
+        ? '<br><strong>Mã chuyển khoản:</strong> <code style="background:#fff3df;padding:2px 6px;border-radius:6px">'+esc(memo)+'</code> <button class="admin-mini" data-copy-transfer="'+esc(memo)+'" type="button">Copy mã CK</button>'
+        : '<br><strong>Mã chuyển khoản:</strong> <span style="color:#9a7b55">(đơn cũ — nội dung là mã đơn)</span>';
+      var qrHtml = qr
+        ? '<div style="margin-top:8px"><a href="'+esc(qr)+'" target="_blank" rel="noopener noreferrer" title="Mở ảnh QR VietQR"><img src="'+esc(qr)+'" alt="QR '+esc(memo)+'" loading="lazy" style="width:132px;max-width:100%;border:1px solid #eadfce;border-radius:10px;background:#fff"></a><div style="font-size:11px;color:#9a7b55;margin-top:2px">QR VietQR · '+esc(formatVndSafe(total))+' · nội dung '+esc(memo)+'</div></div>'
+        : '';
+      return '<div class="admin-item"><div class="admin-item-head"><div><h4>'+esc(o.code||'Đơn hàng')+' <span class="admin-pill on">'+esc(formatVndSafe(total))+'</span> '+(approved?'<span class="admin-pill on">Đã duyệt</span>':'<span class="admin-pill off">Chờ duyệt</span>')+'</h4><p>'+esc(o.name||'')+' · '+esc(o.contact||'')+' · '+esc((o.createdAt||'').toString().slice(0,19).replace('T',' '))+'</p></div><div class="admin-item-actions"><button class="admin-mini" data-approve-order="'+esc(o.code||'')+'" type="button">'+(approved?'Bỏ duyệt':'Duyệt & lấy mã')+'</button><button class="admin-mini" data-copy-unlock="'+esc(o.code||'')+'" type="button">Copy mã mở khóa</button></div></div><div style="font-size:12px;color:#6b5848;line-height:1.7">'+items+(o.discountCode?'<br><strong>Mã giảm:</strong> '+esc(o.discountCode)+' (-'+esc(formatVndSafe(o.discountAmount||0))+')':'')+(o.note?'<br><strong>Ghi chú:</strong> '+esc(o.note):'')+'<br><strong>Thanh toán:</strong> '+esc(o.payment||'')+memoHtml+'<br><strong>Mã mở khóa (gửi khách):</strong> <code style="background:#fff3df;padding:2px 6px;border-radius:6px">'+esc(unlock)+'</code>'+qrHtml+'</div></div>';
     }).join('');
     box.querySelectorAll('[data-approve-order]').forEach(function(btn){
       btn.addEventListener('click', function(){
@@ -4204,25 +4325,37 @@ SOFTWARE.`,Ke='"Noto Serif CJK SC","Noto Serif SC","Noto Sans CJK SC","KaiTi","S
         copyText(bcmUnlockCodeAdmin(code));
       });
     });
+    box.querySelectorAll('[data-copy-transfer]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        copyText(btn.getAttribute('data-copy-transfer'));
+      });
+    });
   }
   $('o_refresh').addEventListener('click', renderOrders);
   $('o_clear').addEventListener('click', function(){ if(!confirm('Xoá lịch sử đơn trên máy này?')) return; localStorage.removeItem(ORDERS_KEY); renderOrders(); });
   $('o_makeUnlock').addEventListener('click', function(){
-    var code=$('o_codeLookup').value.trim().toUpperCase();
-    if(!code){ $('o_unlockOut').textContent='Nhập mã đơn.'; return; }
+    var q=$('o_codeLookup').value.trim().toUpperCase();
+    if(!q){ $('o_unlockOut').textContent='Nhập mã đơn.'; return; }
+    var list=[]; try{ list=JSON.parse(localStorage.getItem(ORDERS_KEY)||'[]')||[]; }catch(e){}
+    var found=list.find(function(x){ return String(x.code||'').toUpperCase()===q || String(x.transferCode||'').toUpperCase()===q; });
+    var code = found ? String(found.code||'') : q;
     var unlock=bcmUnlockCodeAdmin(code);
-    $('o_unlockOut').innerHTML='Mã mở khóa cho <strong>'+esc(code)+'</strong>: <code style="background:#fff3df;padding:2px 6px;border-radius:6px">'+esc(unlock)+'</code> <button class="admin-mini" id="o_copyUnlockManual" type="button">Copy</button>';
+    var extra = found && found.transferCode ? '<br><span style="font-size:12px;color:#6b5848">Mã chuyển khoản: <code style="background:#fff3df;padding:2px 6px;border-radius:6px">'+esc(found.transferCode)+'</code> · Khách: '+esc(found.name||'')+' ('+esc(found.contact||'')+')</span>' : '';
+    $('o_unlockOut').innerHTML='Mã mở khóa cho <strong>'+esc(code)+'</strong>: <code style="background:#fff3df;padding:2px 6px;border-radius:6px">'+esc(unlock)+'</code> <button class="admin-mini" id="o_copyUnlockManual" type="button">Copy</button>'+extra;
     var b=document.getElementById('o_copyUnlockManual'); if(b) b.addEventListener('click', function(){ copyText(unlock); });
   });
 
   // Export/Import
   function buildExportConfig(){
     var c=loadCfg();
-    // ensure current store data included
+    // ensure current store data included (gộp mặc định + cấu hình đã lưu để không mất bank/contact)
     var d=getData();
-    c.STORE_CONFIG = c.STORE_CONFIG || JSON.parse(JSON.stringify(d.STORE_CONFIG||{}));
-    c.contact = c.contact || (c.STORE_CONFIG && c.STORE_CONFIG.contact) || {};
-    c.bank = c.bank || (c.STORE_CONFIG && c.STORE_CONFIG.bank) || {};
+    var base=JSON.parse(JSON.stringify(d.STORE_CONFIG||{}));
+    c.STORE_CONFIG = Object.assign({}, base, c.STORE_CONFIG||{});
+    c.STORE_CONFIG.contact = Object.assign({}, base.contact||{}, c.STORE_CONFIG.contact||{}, c.contact||{});
+    c.STORE_CONFIG.bank = Object.assign({}, base.bank||{}, c.STORE_CONFIG.bank||{}, c.bank||{});
+    c.contact = c.STORE_CONFIG.contact;
+    c.bank = c.STORE_CONFIG.bank;
     c.PRODUCTS = c.PRODUCTS || JSON.parse(JSON.stringify(d.PRODUCTS||[]));
     c.COMBOS = c.COMBOS || JSON.parse(JSON.stringify(d.COMBOS||[]));
     c.DISCOUNTS = getDiscounts();
