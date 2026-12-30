@@ -446,6 +446,11 @@ ul, ol, dl, dd { margin: 0; padding: 0; }
   background: rgba(255, 248, 235, 0.94); color: #2a1f18; font-size: 10.5px; font-weight: 700; line-height: 1.3;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
 }
+
+.product-cover .cover-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;display:block;}
+.product-cover.has-photo .cover-glyph{opacity:.16;font-size:110px;right:10px;bottom:-8px;}
+.product-cover.has-photo::after{background:linear-gradient(180deg,rgba(20,14,10,.10) 0%,rgba(20,14,10,.10) 35%,rgba(20,14,10,.58) 100%);}
+.product-cover.has-photo .cover-cat,.product-cover.has-photo .license-badge,.product-cover.has-photo .product-badge{z-index:3;}
 .product-body { display: flex; flex-direction: column; flex: 1; padding: 17px 17px 16px; }
 .product-body h3 { font-family: var(--serif); font-size: 20px; font-weight: 700; line-height: 1.22; color: var(--ink); letter-spacing: -0.01em; }
 .product-tagline { font-size: 12.5px; font-weight: 600; color: var(--red); line-height: 1.45; margin-top: 4px; }
@@ -1521,6 +1526,32 @@ ul, ol, dl, dd { margin: 0; padding: 0; }
       </div>
       <div class="play-panel">
         <div id="gameRoot" data-bcm-game data-initial-mode="ngua" data-initial-level="medium"></div>
+        <div class="bcm-extras" id="bcmExtras" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;background:#fffaf2;border:1px solid #e5d8c6;border-radius:14px;padding:12px 14px">
+          <div style="display:flex;flex-direction:column;gap:6px;min-width:180px">
+            <label style="font-size:12px;font-weight:700;color:#6b5848">Chế độ</label>
+            <select id="bcmPlayMode" style="padding:10px 12px;border:1px solid #dccfb8;border-radius:10px;background:#fff">
+              <option value="ai">Đấu với máy (AI)</option>
+              <option value="hotseat">2 người cùng máy (đánh luân phiên)</option>
+            </select>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;min-width:260px;flex:1">
+            <label style="font-size:12px;font-weight:700;color:#6b5848">Cờ thế (bài tập)</label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <select id="bcmPuzzle" style="padding:10px 12px;border:1px solid #dccfb8;border-radius:10px;background:#fff;min-width:220px;flex:1">
+                <option value="">-- Chọn thế cờ --</option>
+                <option value="4k4/9/9/9/9/9/4R4/9/4A4/4K4 w - - 0 1">Xe chiếu bí (dễ)</option>
+                <option value="3ak4/4a4/9/9/9/9/9/4C4/4A4/3AK3R w - - 0 1">Xe + Pháo cuối ván (vừa)</option>
+                <option value="2baka3/9/1c2b4/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w - - 0 1">Thế khai cuộc pháo đầu</option>
+                <option value="r1bakab1r/9/1cn4c1/p1p1p1p1p/9/9/P1P1P1P1P/1C2C1N2/9/RNBAKAB1R w - - 0 1">Mã nhảy khai cuộc</option>
+                <option value="3k4r/9/9/9/9/9/9/9/4K4/9 w - - 0 1">Tướng đuổi xe (cờ thế)</option>
+                <option value="4k4/4a4/4b4/9/9/9/9/4B4/4A4/4K4 w - - 0 1">Thế tối giản (luyện đi quân)</option>
+              </select>
+              <button class="btn btn-soft btn-sm" id="bcmLoadPuzzle" type="button">Nạp thế cờ</button>
+              <button class="btn btn-outline btn-sm" id="bcmResetBoard" type="button">Ván mới chuẩn</button>
+            </div>
+          </div>
+          <div style="font-size:12px;color:#6b5848;flex-basis:100%">Mẹo: chọn <strong>2 người cùng máy</strong> để hai người chơi luân phiên trên một điện thoại/máy. Cờ thế dùng cho cờ ngửa (chuẩn).</div>
+        </div>
         <div class="play-foot">
           <p class="play-foot-note">Bản chơi thử đã được nâng cấp engine (tìm kiếm sâu hơn, đánh đúng luật cờ tướng &amp; cờ úp), đủ mạnh để luyện tập. Cần engine NNUE chuyên sâu, giao diện đầy đủ hay bản cài Android? <button class="play-foot-link" type="button" data-scroll="#catalog">Xem kho phần mềm</button> hoặc <button class="play-foot-link" type="button" data-scroll="#combos">chọn combo tiết kiệm</button>.</p>
           <div class="play-standalone">
@@ -2490,8 +2521,11 @@ ul, ol, dl, dd { margin: 0; padding: 0; }
   }
 
   function productCard(p) {
+    const img = p.image ? `<img class="cover-photo" src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.display='none';this.parentNode.classList.remove('has-photo')">` : '';
+    const hasPhoto = p.image ? ' has-photo' : '';
     return `<article class="product-card" data-card="${p.id}">
-      <div class="product-cover tone-${p.tone}">
+      <div class="product-cover tone-${p.tone}${hasPhoto}">
+        ${img}
         <span class="cover-cat">${esc(catShort(p.category))}</span>
         <span class="license-badge lic-${licTone(p.license)}">${esc(p.license)}</span>
         <span class="cover-glyph" aria-hidden="true">${esc(p.cjk)}</span>
@@ -3322,6 +3356,7 @@ SOFTWARE.`,Ke='"Noto Serif CJK SC","Noto Serif SC","Noto Sans CJK SC","KaiTi","S
     <div id="adminApp" style="display:none">
       <div class="admin-tabs" id="adminTabs">
         <button class="admin-tab active" data-admin-tab="settings" type="button">Cài đặt</button>
+        <button class="admin-tab" data-admin-tab="appearance" type="button">Giao diện</button>
         <button class="admin-tab" data-admin-tab="products" type="button">Sản phẩm</button>
         <button class="admin-tab" data-admin-tab="discounts" type="button">Mã giảm giá</button>
         <button class="admin-tab" data-admin-tab="orders" type="button">Đơn hàng</button>
@@ -3350,6 +3385,27 @@ SOFTWARE.`,Ke='"Noto Serif CJK SC","Noto Serif SC","Noto Sans CJK SC","KaiTi","S
           </div>
         </div>
 
+        <div class="admin-section" data-admin-section="appearance">
+          <div class="admin-note">Thay đổi giao diện trang web khách hàng (màu sắc, nội dung hero, banner). Bấm <strong>Lưu giao diện</strong> rồi dùng <strong>Xuất/Nhập</strong> để đăng bản cập nhật lên link công khai.</div>
+          <div class="admin-grid">
+            <div class="admin-field"><label>Màu chính (primary)</label><input id="t_primary" type="color" value="#b33a2b" style="height:44px;padding:4px"></div>
+            <div class="admin-field"><label>Màu nền (paper)</label><input id="t_paper" type="color" value="#f7f1e6" style="height:44px;padding:4px"></div>
+            <div class="admin-field"><label>Màu chữ (ink)</label><input id="t_ink" type="color" value="#231a15" style="height:44px;padding:4px"></div>
+            <div class="admin-field"><label>Màu điểm nhấn (gold)</label><input id="t_gold" type="color" value="#c29245" style="height:44px;padding:4px"></div>
+            <div class="admin-field full"><label>Tiêu đề lớn (Hero)</label><input id="t_heroTitle" placeholder="VD: Cửa hàng cờ tướng chất lượng"></div>
+            <div class="admin-field full"><label>Mô tả hero</label><textarea id="t_heroLead" placeholder="Đoạn giới thiệu ngắn dưới tiêu đề"></textarea></div>
+            <div class="admin-field"><label>Nút chính (chữ)</label><input id="t_heroCta" placeholder="VD: Chơi thử ngay"></div>
+            <div class="admin-field"><label>Nhãn nhỏ trên hero</label><input id="t_kicker" placeholder="VD: Kho phần mềm cờ tướng"></div>
+            <div class="admin-field full"><label>Ảnh banner/hero (URL ảnh)</label><input id="t_heroImage" placeholder="https://... (để trống nếu không dùng)"></div>
+            <div class="admin-field full"><label>CSS tuỳ chỉnh (nâng cao)</label><textarea id="t_customCss" placeholder="VD: .hero-title{color:#b33a2b}" style="min-height:90px;font-family:ui-monospace,monospace;font-size:12px"></textarea></div>
+          </div>
+          <div class="admin-actions">
+            <button class="btn btn-primary" id="t_save" type="button">Lưu giao diện</button>
+            <button class="btn btn-outline" id="t_reset" type="button">Khôi phục giao diện mặc định</button>
+          </div>
+          <p class="admin-note" style="margin-top:10px">Mẹo: thay đổi sẽ áp dụng ngay trên máy này. Muốn khách thấy trên link công khai, hãy bấm <strong>Tải HTML đã cập nhật</strong> ở tab Xuất/Nhập rồi đăng đè file lên hosting.</p>
+        </div>
+
         <div class="admin-section" data-admin-section="products">
           <div class="admin-note">Thêm/sửa/xoá sản phẩm. Mẹo: bấm "Sửa" để nạp sản phẩm vào form, chỉnh rồi bấm "Lưu sản phẩm".</div>
           <div class="admin-grid">
@@ -3370,6 +3426,17 @@ SOFTWARE.`,Ke='"Noto Serif CJK SC","Noto Serif SC","Noto Sans CJK SC","KaiTi","S
             <div class="admin-field full"><label>Tagline</label><input id="p_tagline"></div>
             <div class="admin-field full"><label>Mô tả</label><textarea id="p_desc"></textarea></div>
             <div class="admin-field full"><label>Link mã nguồn</label><input id="p_sourceUrl"></div>
+            <div class="admin-field full"><label>Ảnh đại diện sản phẩm (URL)</label><input id="p_image" placeholder="Dán link ảnh hoặc bấm Tự tìm ảnh"></div>
+            <div class="admin-field full">
+              <label>Tự tìm ảnh trên web</label>
+              <div class="admin-actions" style="margin-top:0">
+                <button class="btn btn-soft btn-sm" id="p_findImage" type="button">Tự tìm ảnh</button>
+                <button class="btn btn-outline btn-sm" id="p_findGithub" type="button">Dùng ảnh GitHub repo</button>
+                <button class="btn btn-outline btn-sm" id="p_clearImage" type="button">Xoá ảnh</button>
+              </div>
+              <div id="p_imagePreview" style="margin-top:8px;display:none"><img id="p_imagePreviewImg" src="" alt="Xem trước ảnh" style="max-width:220px;max-height:140px;border-radius:10px;border:1px solid #e5d8c6;object-fit:cover;background:#fff"></div>
+              <div id="p_imageStatus" style="margin-top:6px;font-size:12px;color:#6b5848"></div>
+            </div>
           </div>
           <div class="admin-actions">
             <button class="btn btn-primary" id="p_save" type="button">Lưu sản phẩm</button>
@@ -3506,6 +3573,7 @@ SOFTWARE.`,Ke='"Noto Serif CJK SC","Noto Serif SC","Noto Sans CJK SC","KaiTi","S
   });
 
   function getSite(){ var c=loadCfg(); return c.SITE||{}; }
+  function getTheme(){ var c=loadCfg(); return c.THEME||{}; }
   function refreshSettings(){
     var d=getData(), sc=d.STORE_CONFIG||{}, contact=sc.contact||{}, bank=sc.bank||{};
     $('a_name').value=sc.name||''; $('a_tagline').value=sc.tagline||'';
@@ -3515,22 +3583,46 @@ SOFTWARE.`,Ke='"Noto Serif CJK SC","Noto Serif SC","Noto Sans CJK SC","KaiTi","S
     $('a_paymentNote').value=sc.paymentNote||'';
     $('a_announce').value=(getSite().announcement)||'';
     $('a_newPass').value='';
+    refreshAppearance();
   }
 
-  function applySiteToDom(){
-    var site=getSite();
-    if(site.announcement){
-      var ann=document.querySelector('.announce span:nth-of-type(2)') || document.querySelector('.announce');
-      // safer: find text node container
-      var annEl=document.querySelector('.announce');
-      if(annEl){
-        var strong=annEl.querySelector('strong');
-        // keep structure, replace last text span if present
-        var spans=annEl.querySelectorAll('span');
-        // just set a data-driven one
-      }
+  function refreshAppearance(){
+    var t=getTheme();
+    $('t_primary').value = t.primary || '#b33a2b';
+    $('t_paper').value = t.paper || '#f7f1e6';
+    $('t_ink').value = t.ink || '#231a15';
+    $('t_gold').value = t.gold || '#c29245';
+    $('t_heroTitle').value = t.heroTitle || '';
+    $('t_heroLead').value = t.heroLead || '';
+    $('t_heroCta').value = t.heroCta || '';
+    $('t_kicker').value = t.kicker || '';
+    $('t_heroImage').value = t.heroImage || '';
+    $('t_customCss').value = t.customCss || '';
+  }
+
+  function applyThemeToDom(){
+    var t=getTheme();
+    var root=document.documentElement;
+    if(t.primary){ root.style.setProperty('--red', t.primary); root.style.setProperty('--red-dark', t.primary); }
+    if(t.paper){ root.style.setProperty('--paper', t.paper); root.style.setProperty('--paper-2', t.paper); }
+    if(t.ink){ root.style.setProperty('--ink', t.ink); root.style.setProperty('--ink-band', t.ink); }
+    if(t.gold){ root.style.setProperty('--gold', t.gold); }
+    if(t.heroTitle){ var h=document.querySelector('.hero-title'); if(h) h.textContent=t.heroTitle; }
+    if(t.heroLead){ var l=document.querySelector('.hero-lead'); if(l) l.textContent=t.heroLead; }
+    if(t.heroCta){ var cta=document.querySelector('[data-scroll="#choi-thu"].btn-primary'); if(cta) cta.childNodes[0].textContent=t.heroCta+' '; }
+    if(t.kicker){ var k=document.querySelector('.hero .kicker'); if(k) k.textContent=t.kicker; }
+    if(t.heroImage){
+      var hero=document.querySelector('.hero-visual') || document.querySelector('.hero');
+      if(hero){ hero.style.backgroundImage='linear-gradient(rgba(247,241,230,0.84),rgba(247,241,230,0.84)),url("'+t.heroImage.replace(/"/g,'')+'")'; hero.style.backgroundSize='cover'; hero.style.backgroundPosition='center'; }
+    }
+    if(t.customCss){
+      var st=document.getElementById('bcm-custom-theme-css');
+      if(!st){ st=document.createElement('style'); st.id='bcm-custom-theme-css'; document.head.appendChild(st); }
+      st.textContent=t.customCss;
     }
   }
+
+  function applySiteToDom(){ applyThemeToDom(); }
 
   $('a_saveSettings').addEventListener('click', function(){
     var c=loadCfg();
@@ -3546,6 +3638,23 @@ SOFTWARE.`,Ke='"Noto Serif CJK SC","Noto Serif SC","Noto Sans CJK SC","KaiTi","S
     saveCfg(c);
     alert('Đã lưu. Trang sẽ tải lại để áp dụng.');
     location.reload();
+  });
+
+  $('t_save').addEventListener('click', function(){
+    var c=loadCfg();
+    c.THEME = {
+      primary:$('t_primary').value, paper:$('t_paper').value, ink:$('t_ink').value, gold:$('t_gold').value,
+      heroTitle:$('t_heroTitle').value.trim(), heroLead:$('t_heroLead').value.trim(),
+      heroCta:$('t_heroCta').value.trim(), kicker:$('t_kicker').value.trim(),
+      heroImage:$('t_heroImage').value.trim(), customCss:$('t_customCss').value
+    };
+    saveCfg(c);
+    alert('Đã lưu giao diện. Trang sẽ tải lại để áp dụng.');
+    location.reload();
+  });
+  $('t_reset').addEventListener('click', function(){
+    if(!confirm('Khôi phục giao diện mặc định?')) return;
+    var c=loadCfg(); c.THEME={}; saveCfg(c); alert('Đã khôi phục giao diện.'); location.reload();
   });
 
   $('a_resetDefaults').addEventListener('click', function(){
@@ -3566,6 +3675,11 @@ SOFTWARE.`,Ke='"Noto Serif CJK SC","Noto Serif SC","Noto Sans CJK SC","KaiTi","S
     box.querySelectorAll('[data-del-product]').forEach(function(b){ b.addEventListener('click', function(){ deleteProduct(b.getAttribute('data-del-product')); }); });
   }
   function formatVndSafe(n){ n=Number(n)||0; return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+'đ'; }
+  function setImagePreview(url){
+    var box=$('p_imagePreview'), img=$('p_imagePreviewImg');
+    if(url){ img.src=url; box.style.display='block'; }
+    else { img.removeAttribute('src'); box.style.display='none'; }
+  }
   function loadProductToForm(id){
     var p=getProducts().find(function(x){return x.id===id;}); if(!p) return;
     editingProductId=id;
@@ -3575,9 +3689,12 @@ SOFTWARE.`,Ke='"Noto Serif CJK SC","Noto Serif SC","Noto Sans CJK SC","KaiTi","S
     $('p_stars').value=p.stars||0; $('p_repo').value=p.repo||''; $('p_cjk').value=p.cjk||'';
     $('p_tone').value=p.tone||'red'; $('p_tagline').value=p.tagline||''; $('p_desc').value=p.desc||'';
     $('p_sourceUrl').value=p.sourceUrl||'';
+    $('p_image').value=p.image||'';
+    setImagePreview(p.image||'');
+    $('p_imageStatus').textContent='';
     window.scrollTo({top:0,behavior:'smooth'});
   }
-  function clearProductForm(){ editingProductId=null; ['p_id','p_name','p_badge','p_license','p_platforms','p_language','p_repo','p_cjk','p_tagline','p_desc','p_sourceUrl'].forEach(function(id){$(id).value='';}); $('p_price').value=''; $('p_stars').value=''; $('p_category').value='engine'; $('p_tone').value='red'; }
+  function clearProductForm(){ editingProductId=null; ['p_id','p_name','p_badge','p_license','p_platforms','p_language','p_repo','p_cjk','p_tagline','p_desc','p_sourceUrl','p_image'].forEach(function(id){$(id).value='';}); $('p_price').value=''; $('p_stars').value=''; $('p_category').value='engine'; $('p_tone').value='red'; setImagePreview(''); $('p_imageStatus').textContent=''; }
   $('p_clear').addEventListener('click', clearProductForm);
   $('p_save').addEventListener('click', function(){
     var id=$('p_id').value.trim(); var name=$('p_name').value.trim();
@@ -3592,6 +3709,7 @@ SOFTWARE.`,Ke='"Noto Serif CJK SC","Noto Serif SC","Noto Sans CJK SC","KaiTi","S
     obj.stars=Number($('p_stars').value)||0; obj.repo=$('p_repo').value.trim();
     obj.cjk=$('p_cjk').value.trim()||name.slice(0,1); obj.tone=$('p_tone').value.trim()||'red';
     obj.tagline=$('p_tagline').value.trim(); obj.desc=$('p_desc').value.trim(); obj.sourceUrl=$('p_sourceUrl').value.trim();
+    obj.image=$('p_image').value.trim();
     if(!obj.tags || !obj.tags.length) obj.tags = obj.platforms.slice(0,2);
     if(!obj.features || !obj.features.length) obj.features = [obj.desc || obj.tagline || obj.name];
     if(!existing) list.push(obj); else { var idx=list.findIndex(function(x){return x.id===id;}); list[idx]=obj; }
@@ -3604,6 +3722,66 @@ SOFTWARE.`,Ke='"Noto Serif CJK SC","Noto Serif SC","Noto Sans CJK SC","KaiTi","S
     var c=loadCfg(); c.PRODUCTS=list; saveCfg(c);
     alert('Đã xoá. Trang sẽ tải lại.'); location.reload();
   }
+
+  // Image helpers
+  $('p_image').addEventListener('input', function(){ setImagePreview($('p_image').value.trim()); });
+  $('p_clearImage').addEventListener('click', function(){ $('p_image').value=''; setImagePreview(''); $('p_imageStatus').textContent='Đã xoá ảnh.'; });
+  $('p_findGithub').addEventListener('click', function(){
+    var repo=$('p_repo').value.trim();
+    if(!repo || repo.indexOf('/')<0){ $('p_imageStatus').textContent='Nhập repo dạng owner/repo trước.'; return; }
+    var url='https://opengraph.githubassets.com/1/'+repo;
+    $('p_image').value=url; setImagePreview(url);
+    $('p_imageStatus').textContent='Đã dùng ảnh xem trước GitHub của repo.';
+  });
+  $('p_findImage').addEventListener('click', async function(){
+    var name=$('p_name').value.trim();
+    var repo=$('p_repo').value.trim();
+    var status=$('p_imageStatus');
+    status.textContent='Đang tự tìm ảnh trên web...';
+    // 1) Try GitHub owner avatar if repo exists (fast, reliable)
+    if(repo && repo.indexOf('/')>0){
+      var owner=repo.split('/')[0];
+      var gh='https://github.com/'+encodeURIComponent(owner)+'.png?size=400';
+      // Use it as fallback candidate; but prefer a relevant image from Wikipedia
+    }
+    // 2) Try Wikipedia (CORS OK) using product name + "chess"
+    var queries=[name, name+' Chinese chess', name+' cờ tướng', name+' software'];
+    var found='';
+    for(var i=0;i<queries.length && !found;i++){
+      var q=queries[i]; if(!q) continue;
+      try{
+        var res = await fetch('https://vi.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(q)+'&gsrlimit=1&prop=pageimages&piprop=thumbnail&pithumbsize=500&format=json&origin=*');
+        var data = await res.json();
+        var pages = data && data.query && data.query.pages;
+        if(pages){
+          var keys=Object.keys(pages);
+          for(var k=0;k<keys.length;k++){ var p=pages[keys[k]]; if(p && p.thumbnail && p.thumbnail.source){ found=p.thumbnail.source; break; } }
+        }
+      }catch(e){}
+      if(!found){
+        try{
+          var res2 = await fetch('https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(q)+'&gsrlimit=1&prop=pageimages&piprop=thumbnail&pithumbsize=500&format=json&origin=*');
+          var data2 = await res2.json();
+          var pages2 = data2 && data2.query && data2.query.pages;
+          if(pages2){
+            var keys2=Object.keys(pages2);
+            for(var k2=0;k2<keys2.length;k2++){ var p2=pages2[keys2[k2]]; if(p2 && p2.thumbnail && p2.thumbnail.source){ found=p2.thumbnail.source; break; } }
+          }
+        }catch(e){}
+      }
+    }
+    // 3) Fallback: GitHub social preview
+    if(!found && repo && repo.indexOf('/')>0){
+      found='https://opengraph.githubassets.com/1/'+repo;
+      status.textContent='Không thấy ảnh Wikipedia phù hợp, đã dùng ảnh preview GitHub repo.';
+    } else if(found){
+      status.textContent='Đã tìm thấy ảnh tự động. Bạn có thể thay bằng ảnh khác nếu muốn.';
+    } else {
+      status.textContent='Chưa tìm được ảnh tự động. Bạn có thể dán URL ảnh hoặc nhập repo GitHub rồi bấm "Dùng ảnh GitHub repo".';
+      return;
+    }
+    $('p_image').value=found; setImagePreview(found);
+  });
 
   // Discounts
   var editingDiscountCode=null;
@@ -3691,11 +3869,11 @@ SOFTWARE.`,Ke='"Noto Serif CJK SC","Noto Serif SC","Noto Sans CJK SC","KaiTi","S
   $('x_download').addEventListener('click', function(){
     var cfg = buildExportConfig();
     var html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-    // bake config by replacing the default StoreData block assignment? easier: inject a script before </body> that sets localStorage defaults
+    // bake config by injecting early so admin/store reads it on load
     var bake = '<script>try{localStorage.setItem("bcm_admin_config_v1", '+JSON.stringify(JSON.stringify(cfg))+'); localStorage.setItem("bcm_discounts_v1", '+JSON.stringify(JSON.stringify(cfg.DISCOUNTS||[]))+'); localStorage.setItem("bcm_admin_pass_v1", '+JSON.stringify(JSON.stringify(cfg.ADMIN_PASS||'admin123'))+');}catch(e){}<\/script>';
     // avoid duplicating bake scripts
     html = html.replace(/<script>try\{localStorage\.setItem\("bcm_admin_config_v1"[\s\S]*?<\/script>/g,'');
-    html = html.replace('</body>', bake + '\n</body>');
+    html = html.replace(/<body([^>]*)>/, '<body$1>' + bake);
     // also update the embedded default data so it works even without localStorage
     try{
       var data = getData();
@@ -3752,12 +3930,89 @@ SOFTWARE.`,Ke='"Noto Serif CJK SC","Noto Serif SC","Noto Sans CJK SC","KaiTi","S
   // init
   hookOrders();
   applySiteTexts();
+  applyThemeToDom();
   // re-render store with current data after overrides
-  setTimeout(function(){ hookOrders(); if(window.StoreApp){ try{ window.StoreApp.renderChips && window.StoreApp.renderChips(); }catch(e){} try{ window.StoreApp.renderCatalog && window.StoreApp.renderCatalog(); }catch(e){} try{ window.StoreApp.renderCombos && window.StoreApp.renderCombos(); }catch(e){} try{ window.StoreApp.updateCartUI && window.StoreApp.updateCartUI(); }catch(e){} try{ window.StoreApp.renderCartBody && window.StoreApp.renderCartBody(); }catch(e){} } }, 50);
+  setTimeout(function(){ hookOrders(); applyThemeToDom(); if(window.StoreApp){ try{ window.StoreApp.renderChips && window.StoreApp.renderChips(); }catch(e){} try{ window.StoreApp.renderCatalog && window.StoreApp.renderCatalog(); }catch(e){} try{ window.StoreApp.renderCombos && window.StoreApp.renderCombos(); }catch(e){} try{ window.StoreApp.updateCartUI && window.StoreApp.updateCartUI(); }catch(e){} try{ window.StoreApp.renderCartBody && window.StoreApp.renderCartBody(); }catch(e){} } }, 50);
 
   checkHash();
 })();
 </script>
 
+<script>
+(function(){
+  function ready(fn){ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fn); else fn(); }
+  ready(function(){
+    var modeSel=document.getElementById('bcmPlayMode');
+    var puzzleSel=document.getElementById('bcmPuzzle');
+    var loadBtn=document.getElementById('bcmLoadPuzzle');
+    var resetBtn=document.getElementById('bcmResetBoard');
+    if(!modeSel) return;
+    var hotseat=false, wrapped=false;
+
+    function getMount(){
+      var root=document.querySelector('[data-bcm-game]');
+      return root && root.__bcmGame ? root.__bcmGame : null;
+    }
+    function wrapGame(){
+      var m=getMount(); if(!m || !m.game || wrapped) return !!m;
+      var g=m.game;
+      var origIsHumanTurn=g.isHumanTurn.bind(g);
+      var origIsAITurn=g._isAITurn ? g._isAITurn.bind(g) : null;
+      g.isHumanTurn=function(){ if(hotseat) return !this.gameOver && !this.thinking; return origIsHumanTurn(); };
+      if(origIsAITurn) g._isAITurn=function(){ if(hotseat) return false; return origIsAITurn(); };
+      if(typeof g.aiMove==='function'){
+        var origAiMove=g.aiMove.bind(g);
+        g.aiMove=function(){ if(hotseat) return; return origAiMove.apply(this, arguments); };
+      }
+      wrapped=true;
+      return true;
+    }
+
+    modeSel.addEventListener('change', function(){
+      hotseat = modeSel.value === 'hotseat';
+      var m=getMount(); if(!m) return;
+      wrapGame();
+      if(m.render) m.render();
+      // if switching back to AI and it's AI's turn, trigger AI
+      if(!hotseat && m.game && !m.game.isHumanTurn() && typeof m.game.aiMove==='function'){
+        try{ m.game.aiMove(); }catch(e){}
+      }
+    });
+
+    function loadFen(fen){
+      var m=getMount(); if(!m || !m.game) { alert('Bàn cờ chưa sẵn sàng, thử lại sau 1 giây.'); return; }
+      wrapGame();
+      var g=m.game;
+      try{
+        var B=g.board.constructor;
+        if(typeof B.fromFen !== 'function'){ alert('Không nạp được thế cờ này.'); return; }
+        // force standard mode for FEN puzzles
+        if(g.mode !== 'ngua' && typeof g.setMode==='function'){ g.setMode('ngua'); }
+        g.board = B.fromFen(fen);
+        g.initialBoard = g.board;
+        g.moveHistory = [];
+        g.positionHashes = [g.board.getPositionHash()];
+        g.lastMove = null; g.hintMove = null; g.result = null; g.gameOver = false; g._legalCache = null;
+        g.thinking = false; g.lastError = null; g.generation = (g.generation||0)+1;
+        if(g.notify) g.notify();
+        if(m.render) m.render(); if(m.draw) m.draw();
+      }catch(e){ console.warn(e); alert('Không nạp được thế cờ: '+(e&&e.message?e.message:e)); }
+    }
+
+    loadBtn.addEventListener('click', function(){
+      var fen=puzzleSel.value;
+      if(!fen){ alert('Hãy chọn một thế cờ.'); return; }
+      loadFen(fen);
+    });
+    resetBtn.addEventListener('click', function(){
+      var m=getMount(); if(!m||!m.game) return;
+      if(typeof m.game.newGame==='function') m.game.newGame();
+    });
+
+    // wait for mount
+    var tries=0; var t=setInterval(function(){ tries++; if(wrapGame() || tries>40) clearInterval(t); }, 250);
+  });
+})();
+</script>
 </body>
 </html>
